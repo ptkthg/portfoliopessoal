@@ -422,3 +422,18 @@ body.horizontal-mode{height:100svh;overflow:hidden}
   .hero-kicker{margin:22px 0 14px}
   .hero-description{margin:24px 0 20px}
 }
+
+/* Outros projetos: lista compacta abaixo dos destaques, sem imagem, para não competir com eles. */
+.project-compact{list-style:none;margin:44px 0 0;padding:0;border-top:1px solid var(--line)}
+.project-compact>li{display:grid;grid-template-columns:44px minmax(0,1.5fr) minmax(0,1fr) 320px;gap:12px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+.project-compact-num{font:500 12px 'IBM Plex Mono',monospace;color:var(--blue-light)}
+.project-compact-main h4{font:600 22px/1.2 'Space Grotesk',sans-serif;margin:0 0 6px}
+.project-compact-main p{margin:0;color:#b7c1d1;font-size:15px;line-height:1.5}
+.project-compact .project-tags{margin:0}
+.project-compact .project-links{justify-content:flex-end}
+@media(max-width:960px){
+  .project-compact>li{grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-items:start}
+  .project-compact-num{padding-top:7px}
+  .project-compact .project-tags,.project-compact .project-links{grid-column:2}
+  .project-compact .project-links{justify-content:flex-start}
+}

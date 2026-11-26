@@ -10,7 +10,7 @@ test('resolve cenas sem alterar o destino da âncora', () => {
 });
 
 test('abre cada área na cena Projetos mantendo o destino do grupo', () => {
-  for (const targetId of ['projetos-destaques', 'projetos-incidentes', 'projetos-deteccao', 'projetos-intel', 'projetos-identidade']) {
+  for (const targetId of ['projetos-destaques', 'projetos-outros']) {
     assert.deepEqual(resolveHash('#' + targetId), { sceneIndex: 4, targetId });
   }
 });
@@ -20,7 +20,7 @@ test('volta à cena inicial quando o histórico retorna à URL sem fragmento', (
 });
 
 test('ignora hashes desconhecidos, vazios e parciais', () => {
-  for (const hash of ['#', '#desconhecido', '#pontos-fortes', '#projetos-outro', '#projetos-intel-extra']) {
+  for (const hash of ['#', '#desconhecido', '#pontos-fortes', '#projetos-outro', '#projetos-incidentes', '#projetos-intel-extra']) {
     assert.equal(resolveHash(hash), null);
   }
 });
@@ -49,4 +49,10 @@ test('projectsFor funciona passado direto ao flatMap (ignora índice e array)', 
   const direct = portfolioData.projectGroups.flatMap(projectsFor).map((project) => project.title);
   const wrapped = portfolioData.projectGroups.flatMap((group) => projectsFor(group)).map((project) => project.title);
   assert.deepEqual(direct, wrapped);
+});
+
+test('outros projetos reúne todos os que não são destaque', () => {
+  const outros = portfolioData.projectGroups.find((group) => group.id === 'projetos-outros');
+  assert.ok(outros?.compact);
+  assert.deepEqual(projectsFor(outros).map((p) => p.title), portfolioData.projects.filter((p) => !p.featured).map((p) => p.title));
 });

@@ -147,19 +147,16 @@ export const portfolioData = {
     institution: 'Universidade Estácio de Sá, UNESA',
     status: 'Conclusão prevista em 12/2026',
   },
-  // O grupo de destaques reúne os projetos com `featured: true`; os demais grupos mostram só os outros.
+  // Destaques reúne os projetos com `featured: true`; "Outros projetos" aparece como lista compacta.
   projectGroups: [
     { id: 'projetos-destaques', title: 'Destaques: security engineering', shortTitle: 'Destaques', context: 'Evidência rastreável, aplicação protegida, detecção testada e controles como código, todos com CI público.', featured: true },
-    { id: 'projetos-incidentes', title: 'Resposta a incidentes & SOC', shortTitle: 'Incidentes & SOC', context: 'Da triagem do alerta ao relatório, com evidência e custódia.' },
-    { id: 'projetos-deteccao', title: 'Engenharia de detecção & hunting', shortTitle: 'Detecção & hunting', context: 'Detecções versionadas, testadas e ajustadas para disparar no que importa.' },
-    { id: 'projetos-intel', title: 'Threat intelligence', shortTitle: 'Threat intelligence', context: 'Indicadores e vulnerabilidades com contexto para priorizar a defesa.' },
-    { id: 'projetos-identidade', title: 'Identidade & governança', shortTitle: 'Identidade', context: 'Acessos privilegiados com segregação de funções e trilha para auditoria.' },
+    { id: 'projetos-outros', title: 'Outros projetos', shortTitle: 'Outros projetos', context: 'Laboratórios e ferramentas anteriores, de SOC, threat intelligence, deception e identidade.', compact: true },
   ],
   projects: [
     {
       title: 'Perito',
       featured: true,
-      group: 'projetos-incidentes',
+      group: 'projetos-destaques',
       version: 'v0.1.0',
       description:
         'Num incidente real, as pistas ficam espalhadas em ferramentas diferentes, cada uma com seu formato e fuso, e a conclusão precisa resistir a auditoria. O Perito normaliza evidências de 7 fontes (Defender XDR, Sentinel, Entra ID, Splunk, Elastic e Wazuh) numa timeline única em UTC, com cadeia de custódia por SHA-256 e técnicas do MITRE ATT&CK sugeridas para o analista confirmar. Cada afirmação aponta para a linha exata do log original e é marcada como evidência, hipótese ou limitação. Tem CLI em Python só com biblioteca padrão, console React para o analista e skills para conduzir a investigação com Claude Code e Codex, que se revisam. A demonstração pública traz um caso fictício com tour guiado até o relatório executivo.',
@@ -177,7 +174,7 @@ export const portfolioData = {
     {
       title: 'Hookshade',
       featured: true,
-      group: 'projetos-incidentes',
+      group: 'projetos-destaques',
       version: 'v0.1.0',
       description:
         'Na triagem de phishing, o analista precisa saber por que um e-mail foi marcado, não só a nota. O Hookshade recebe um .eml ou texto bruto, extrai IOCs, lê SPF, DKIM e DMARC dos headers, detecta links com URL exibida diferente da real e soma um índice de risco em que cada ponto aponta para a evidência e para a regra que disparou. As regras são declarativas, editáveis e validadas contra ReDoS, e o pipeline não faz chamadas externas, não abre URLs nem executa anexos. A aplicação é full stack (FastAPI, Next.js e PostgreSQL) com sessão em cookie HttpOnly __Host-, CSRF assinado, RBAC, cifra e redação de dados pessoais e CSP com nonce. A demonstração pública entra sem senha num perfil somente leitura com e-mails fictícios.',
@@ -194,7 +191,7 @@ export const portfolioData = {
     },
     {
       title: 'NetShield SOC',
-      group: 'projetos-incidentes',
+      group: 'projetos-outros',
       version: 'v1.0.0',
       description:
         'Num laboratório de perímetro com OPNsense NGFW, Wazuh SIEM e Suricata IDS, o problema era o ruído: 40 falsos positivos misturados aos alertas que importavam. Um motor de tuning em Python (apply_tuning.py) aplicou supressões escopadas, validadas no próprio Wazuh, e levou os falsos positivos de 40 para 0 sem silenciar nenhum alerta de ataque.',
@@ -255,7 +252,7 @@ export const portfolioData = {
     {
       title: 'KQL Detection as Code',
       featured: true,
-      group: 'projetos-deteccao',
+      group: 'projetos-destaques',
       version: 'v0.1.0',
       description:
         'Detecção testada só em produção descobre o erro tarde: coluna que não existe, falso positivo óbvio, regra que nunca dispara. Aqui cada detecção KQL do Microsoft Defender XDR é tratada como código: YAML com mapeamento MITRE ATT&CK, um teste positivo e um negativo parecido benigno, e execução real no emulador oficial do Kusto, com o schema completo das tabelas tirado da documentação da Microsoft. Uma coluna fora do schema quebra o teste. As 8 detecções foram escritas do zero, com dados de teste sintéticos, e o CI roda 69 testes a cada push.',
@@ -272,7 +269,7 @@ export const portfolioData = {
     },
     {
       title: 'Deception Loop',
-      group: 'projetos-deteccao',
+      group: 'projetos-outros',
       version: 'v1.0.0',
       description:
         'Equipes sem analista de plantão recebem indicadores de comprometimento e não têm quem transforme cada um em bloqueio. O Deception Loop faz essa conversão: aceita hashes de feeds de inteligência e também gera indicadores próprios, monitorando arquivos-isca que nenhum usuário legítimo tem motivo para abrir. De cada indicador sai uma assinatura YARA validada e um script de bloqueio de firewall, cobertos por 211 testes automatizados.',
@@ -292,7 +289,7 @@ export const portfolioData = {
     },
     {
       title: 'Statecraft',
-      group: 'projetos-intel',
+      group: 'projetos-outros',
       version: 'v1.0.0',
       description:
         'Plataforma de threat intelligence em PT-BR: CVEs recentes com CVSS, EPSS e CISA KEV, notícias, briefings gerados por IA e busca de IOCs. A coleta roda num PostgreSQL local e publica um snapshot verificado a cada hora.',
@@ -307,7 +304,7 @@ export const portfolioData = {
     },
     {
       title: 'IOC Enricher',
-      group: 'projetos-intel',
+      group: 'projetos-outros',
       version: 'v1.0.0',
       description:
         'Enriquece IP, domínio, URL ou hash com 11 fontes OSINT e análise por IA (Groq Llama 3.3 70B). Gera recomendação operacional, classificação de risco e relatório para triagem Blue Team.',
@@ -321,7 +318,7 @@ export const portfolioData = {
     },
     {
       title: 'SecIdentity AI',
-      group: 'projetos-identidade',
+      group: 'projetos-outros',
       version: 'v1.1.0',
       description:
         'Plataforma multi-agente para atendimento ITSM de N1 a N3, break-glass no CyberArk com mitigação de SoD temporária em chamados P1 e auditoria SOX e ISO 27001 contínua. As regras de segurança ficam em YAML versionado, que um motor interpreta, aplica e audita. Num incidente P1 simulado, da abertura do chamado à liberação de root em produção, foram 9 minutos e 50 segundos, com custódia dupla, gravação de sessão e trilha completa.',
@@ -379,7 +376,7 @@ export const portfolioData = {
     {
       title: 'Terraform GitHub Seguro',
       featured: true,
-      group: 'projetos-identidade',
+      group: 'projetos-destaques',
       version: 'v0.1.0',
       description:
         'Repositório criado na mão costuma nascer desprotegido: sem secret scanning, com force push liberado na branch principal e sem canal para reportar vulnerabilidades. Este módulo Terraform cria cada repositório já configurado, com push protection, ruleset, pull request obrigatório e Dependabot, e documenta o risco que cada decisão reduz. Um terraform destroy arquiva o repositório em vez de apagar, pela mesma lógica da evidência imutável em DFIR. O CI roda 10 testes com mock_provider, TFLint e Checkov sem receber nenhuma credencial, e a única exceção de política está justificada no próprio código.',

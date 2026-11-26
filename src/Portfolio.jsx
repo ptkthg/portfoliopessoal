@@ -203,6 +203,11 @@ function CaseStudy() {
 }
 
 const orderedProjects = data.projectGroups.flatMap((group) => projectsFor(group));
+const displayTitle = (project) => (project.title === 'Statecraft' ? 'Statecraft Cyber' : project.title);
+
+function ProjectLinks({ project, onDetails }) {
+  return <div className="project-links"><button type="button" onClick={() => onDetails(project)}>Ver detalhes <ArrowUpRight size={14} aria-hidden="true" /></button>{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Demonstração <ArrowUpRight size={14} aria-hidden="true" /></a>}{project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer">Código <ArrowUpRight size={14} aria-hidden="true" /></a>}</div>;
+}
 
 function Projects() {
   const [selected, setSelected] = useState(null);
@@ -212,7 +217,10 @@ function Projects() {
       const projects = projectsFor(group);
       return <section className="project-group" id={group.id} aria-labelledby={group.id + '-title'} key={group.id}>
         <header className="project-group-heading"><p>{num(groupIndex + 1)} / {projects.length} {projects.length === 1 ? 'PROJETO' : 'PROJETOS'}</p><h3 id={group.id + '-title'}>{group.title}</h3><p>{group.context}</p></header>
-        <div className="project-grid">{projects.map((project) => <article className="project-item" key={project.title}><ProjectVisual project={project} /><h4>{project.title === 'Statecraft' ? 'Statecraft Cyber' : project.title}</h4><p className="project-description">{projectSummaries[project.title]}</p><div className="project-meta"><span>{num(orderedProjects.indexOf(project) + 1)} / {project.liveUrl ? 'DEMONSTRAÇÃO' : 'REPOSITÓRIO'}</span><span>{project.version || '—'}</span></div><p className="project-stack-label">STACK PRINCIPAL</p><ul className="project-tags">{project.tags.slice(0, 4).map((tag) => <li key={tag}>{tag}</li>)}</ul><ProjectProof proof={project.proof} /><div className="project-links"><button type="button" onClick={() => setSelected(project)}>Ver detalhes <ArrowUpRight size={14} aria-hidden="true" /></button>{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Demonstração <ArrowUpRight size={14} aria-hidden="true" /></a>}{project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer">Código <ArrowUpRight size={14} aria-hidden="true" /></a>}</div></article>)}</div></section>;
+        {group.compact
+          ? <ol className="project-compact">{projects.map((project) => <li key={project.title}><span className="project-compact-num">{num(orderedProjects.indexOf(project) + 1)}</span><div className="project-compact-main"><h4>{displayTitle(project)}</h4><p>{projectSummaries[project.title]}</p></div><ul className="project-tags">{project.tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul><ProjectLinks project={project} onDetails={setSelected} /></li>)}</ol>
+          : <div className="project-grid">{projects.map((project) => <article className="project-item" key={project.title}><ProjectVisual project={project} /><h4>{displayTitle(project)}</h4><p className="project-description">{projectSummaries[project.title]}</p><div className="project-meta"><span>{num(orderedProjects.indexOf(project) + 1)} / {project.liveUrl ? 'DEMONSTRAÇÃO' : 'REPOSITÓRIO'}</span><span>{project.version || '—'}</span></div><p className="project-stack-label">STACK PRINCIPAL</p><ul className="project-tags">{project.tags.slice(0, 4).map((tag) => <li key={tag}>{tag}</li>)}</ul><ProjectProof proof={project.proof} /><ProjectLinks project={project} onDetails={setSelected} /></article>)}</div>}
+      </section>;
     })}<Roadmap /><CaseStudy /></div></section>{selected && createPortal(<ProjectDetails project={selected} onClose={() => setSelected(null)} />, document.body)}</>;
 }
 
