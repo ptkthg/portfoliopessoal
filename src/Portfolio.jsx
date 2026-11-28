@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, X } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 import { navItems, portfolioData as data } from './data/portfolioData';
 import { projectsFor, resolveHash } from './projectNavigation';
 import './editorial.css';
@@ -441,7 +442,7 @@ export default function Portfolio() {
   }, [navigate, isVertical]);
 
   const sections = [<Hero />, <About />, <Areas />, <Skills />, <Projects />, <Timeline />, <Contact />];
-  return <><a className="skip-link" href="#hero">Pular para o conteúdo</a><Header active={activeItem.id} />
+  return <><Analytics /><a className="skip-link" href="#hero">Pular para o conteúdo</a><Header active={activeItem.id} />
     <div className="portfolio-viewport" ref={viewportRef} data-active-section={activeItem.id}>
       <main className="horizontal-track" ref={trackRef} style={isVertical ? undefined : { transform: `translate3d(-${activeIndex * 100}vw, 0, 0)` }}>
         {sections.map((section, index) => <div className={index === activeIndex ? `scene is-active${transitioning ? ' is-forming' : ''}` : 'scene'} key={navItems[index].id} aria-hidden={!isVertical && index !== activeIndex}>{section}</div>)}
