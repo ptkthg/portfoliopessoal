@@ -7,11 +7,11 @@ export const portfolioData = {
   },
   // Números do hero: todos verificáveis pelos links de CI dos projetos.
   // 8: cada detecção do KQL Detection as Code tem um caso de ataque e um caso benigno parecido.
-  // 7: fontes de evidência que o Perito normaliza. 4: Perito, Hookshade, KQL e Terraform.
+  // 7: fontes de evidência que o Perito normaliza. 5: Perito, Hookshade, KQL, Terraform e Deception Loop.
   heroStats: [
     { value: '8', label: 'detecções KQL testadas contra falso positivo' },
     { value: '7', label: 'fontes de evidência numa timeline com custódia' },
-    { value: '4', label: 'projetos com CI público' },
+    { value: '5', label: 'projetos com CI público' },
   ],
   about: [
     'Tenho pouco mais de dois anos em Segurança da Informação. Na Rio Quality, administrei as identidades de cerca de 500 usuários no Active Directory e implantei Wazuh e Graylog. No SOC da Vortex Security, triei cerca de 1.200 alertas e conduzi mais de 90 investigações. Na Oceânica, atuei em resposta a incidentes N2/N3, com investigação forense, engenharia de detecção, acessos privilegiados e evidências para auditorias ISO 27001.',
@@ -272,20 +272,20 @@ export const portfolioData = {
       group: 'projetos-outros',
       version: 'v1.0.0',
       description:
-        'Equipes sem analista de plantão recebem indicadores de comprometimento e não têm quem transforme cada um em bloqueio. O Deception Loop faz essa conversão: aceita hashes de feeds de inteligência e também gera indicadores próprios, monitorando arquivos-isca que nenhum usuário legítimo tem motivo para abrir. De cada indicador sai uma assinatura YARA validada e um script de bloqueio de firewall, cobertos por 211 testes automatizados.',
+        'Arquivos-isca e hashes de inteligência viram regras YARA compiladas e scripts de firewall para revisão. A versão local observa alterações reais em arquivos. A demonstração web na Vercel processa eventos fictícios, verifica uma amostra positiva e uma negativa e permite baixar os artefatos. O motor e a API têm mais de 200 testes automatizados no CI.',
       logs: [
-        { prefix: '[BAIT]', value: 'honeyfile watcher active' },
+        { prefix: '[BAIT]', value: 'monitor local e simulacao web isolada' },
         { prefix: '[FEED]', value: 'md5 / sha1 / sha256 intake' },
-        { prefix: '[RULE]', value: 'YARA + firewall in 19ms' },
-        { prefix: '[TEST]', value: '211 tests - 100% pass' },
+        { prefix: '[RULE]', value: 'YARA compilado com controles positivo e negativo' },
+        { prefix: '[TEST]', value: 'mais de 200 testes Python e HTTP no CI' },
       ],
-      tags: ['Python 3.13', 'Streamlit', 'YARA', 'SOAR', 'Pytest', 'MITRE ATT&CK'],
+      tags: ['Python 3.12', 'YARA', 'Vercel', 'SOAR', 'Pytest', 'MITRE ATT&CK'],
       // URL absoluta: o GIF vive no repositorio do projeto, nao neste.
       media: 'https://raw.githubusercontent.com/ptkthg/deception-loop/main/media/demo_deception_loop.gif',
-      mediaCaption: 'Isca tocada, ameaça identificada e defesas geradas, em tempo real',
-      liveUrl: 'https://deception-loop.streamlit.app',
+      mediaCaption: 'Demonstração local: isca tocada, indicador identificado e defesas geradas',
+      liveUrl: 'https://deception-loop.vercel.app',
       githubUrl: 'https://github.com/ptkthg/deception-loop',
-      proof: { tests: '211 testes (pytest)' },
+      proof: { ci: 'https://github.com/ptkthg/deception-loop/actions', tests: 'mais de 200 testes Python e HTTP' },
     },
     {
       title: 'Statecraft',
@@ -394,7 +394,7 @@ export const portfolioData = {
   ],
   roadmap: [
     { status: 'PRÓXIMO', title: 'Baseline de segurança AWS', detail: 'CloudTrail, alerta de uso da conta root e orçamento, tudo em Terraform.' },
-    { status: 'PLANEJADO', title: 'CI nos projetos existentes', detail: 'Testes automáticos no GitHub Actions para Deception Loop e SecIdentity AI.' },
+    { status: 'PLANEJADO', title: 'CI no SecIdentity AI', detail: 'Testes automáticos no GitHub Actions para os cenários de identidade e acessos privilegiados.' },
     { status: 'PLANEJADO', title: 'Projetos em inglês', detail: 'READMEs em inglês para vagas internacionais e remotas.' },
   ],
   caseStudy: {
