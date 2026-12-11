@@ -1,29 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { portfolioData } from '../src/data/portfolioData.js';
-import { projectsFor, resolveHash } from '../src/projectNavigation.js';
+import { existsSync, readFileSync } from 'node:fs';
+import { navItems, portfolioData } from '../src/data/portfolioData.js';
+import { projectsFor } from '../src/projectNavigation.js';
 
-test('resolve cenas sem alterar o destino da âncora', () => {
-  assert.deepEqual(resolveHash('#hero'), { sceneIndex: 0, targetId: 'hero' });
-  assert.deepEqual(resolveHash('#projetos'), { sceneIndex: 4, targetId: 'projetos' });
-  assert.deepEqual(resolveHash('#contato'), { sceneIndex: 6, targetId: 'contato' });
+const read = (path) => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const component = read('src/Portfolio.jsx');
+const styles = read('src/editorial.css');
+
+test('menu segue a ordem das seções, sem ids repetidos', () => {
+  const ids = navItems.map(({ id }) => id);
+  assert.deepEqual(ids, ['hero', 'projetos', 'estudo-de-caso', 'trajetoria', 'atuacao', 'sobre', 'contato']);
+  assert.equal(new Set(ids).size, ids.length);
 });
 
-test('abre cada área na cena Projetos mantendo o destino do grupo', () => {
-  for (const targetId of ['projetos-destaques', 'projetos-outros']) {
-    assert.deepEqual(resolveHash('#' + targetId), { sceneIndex: 4, targetId });
-  }
-});
-
-test('volta à cena inicial quando o histórico retorna à URL sem fragmento', () => {
-  assert.deepEqual(resolveHash(''), { sceneIndex: 0, targetId: 'hero' });
-});
-
-test('ignora hashes desconhecidos, vazios e parciais', () => {
-  for (const hash of ['#', '#desconhecido', '#pontos-fortes', '#projetos-outro', '#projetos-incidentes', '#projetos-intel-extra']) {
-    assert.equal(resolveHash(hash), null);
-  }
+test('cada item do menu e cada âncora antiga existe na página', () => {
+  const anchors = [...navItems.map(({ id }) => id), ...portfolioData.projectGroups.map(({ id }) => id), 'areas', 'skills'];
+  for (const id of anchors) assert.ok(component.includes(`id="${id}"`) || component.includes(`id={${JSON.stringify(id)}}`) || component.includes('id={group.id}'), id);
 });
 
 test('cada projeto aparece exatamente uma vez, com os destaques primeiro', () => {
@@ -72,4 +65,24 @@ test('textos visíveis dos projetos não usam o rótulo "demonstração"', () =>
   for (const { title, description, mediaCaption = '' } of portfolioData.projects) {
     assert.doesNotMatch(description + mediaCaption, /demonstra[çc][ãa]o/i, title);
   }
+});
+
+test('o site não se anuncia como disponível para vagas', () => {
+  const text = component + read('src/data/portfolioData.js');
+  assert.doesNotMatch(text, /DISPON[ÍI]VEL|oportunidades|vagas/i);
+});
+
+test('fontes vêm do próprio site, sem Google Fonts', () => {
+  for (const file of ['index.html', 'vercel.json', 'src/editorial.css', 'src/main.jsx']) {
+    assert.doesNotMatch(read(file), /fonts\.(googleapis|gstatic)\.com/, file);
+  }
+});
+
+test('nenhum texto do CSS fica abaixo de 12 px', () => {
+  const sizes = [];
+  for (const [, value] of styles.matchAll(/(?:font(?:-size)?|--text-[\w-]+)\s*:\s*([^;}]+)/g)) {
+    for (const [, px] of value.matchAll(/(\d+(?:\.\d+)?)px/g)) sizes.push([value.trim(), Number(px)]);
+  }
+  assert.ok(sizes.length > 5, 'nenhum tamanho encontrado');
+  assert.deepEqual(sizes.filter(([, px]) => px < 12), []);
 });
