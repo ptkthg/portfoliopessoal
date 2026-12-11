@@ -125,6 +125,9 @@ function Skills() {
   return <section className="section-shell skills-section" id="skills"><div className="page-width skills-layout"><div><Heading n={3} label="COMPETÊNCIAS" intro="Ferramentas e conhecimentos que uso no trabalho e nos projetos.">COMPETÊNCIAS</Heading><p className="micro-copy skill-hint">SELECIONE UMA ÁREA PARA EXPLORAR <ArrowDownRight size={14} aria-hidden="true" /></p></div><div className="skill-console"><div className="console-top"><span>PS / SKILL_INDEX</span><span><i className="status-dot" aria-hidden="true" />DISPONÍVEL</span></div><div className="skill-tabs" role="tablist" aria-label="Categorias de competências">{categories.map((cat, index) => <button key={cat.name} type="button" role="tab" id={'skill-tab-' + index} aria-controls="skill-panel" aria-selected={index === selected} tabIndex={index === selected ? 0 : -1} onClick={() => setSelected(index)} onKeyDown={(event) => { if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') { event.preventDefault(); const next = (index + (event.key === 'ArrowRight' ? 1 : -1) + categories.length) % categories.length; setSelected(next); document.getElementById('skill-tab-' + next)?.focus(); } }}>{cat.name}</button>)}</div><div className="skill-panel" role="tabpanel" id="skill-panel" aria-labelledby={'skill-tab-' + selected}><p className="console-command">&gt; LISTAR / {categories[selected].name.toUpperCase()}</p>{categories[selected].groups.map((groupId, offset) => { const group = skillGroupById[groupId]; return <details className="skill-group" key={selected + group.label} open={offset === 0 ? true : undefined}><summary><strong>{group.label}</strong><small>{group.level}</small></summary><ul>{group.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul></details>; })}</div><div className="console-bottom">// CONHECIMENTO APLICADO EM OPERAÇÕES E PROJETOS</div></div></div></section>;
 }
 
+const displayTitle = (project) => (project.title === 'Statecraft' ? 'Statecraft Cyber' : project.title);
+
+// Capturas aparecem só nos detalhes; a capa de cada projeto é a logo.
 const projectCaptures = {
   'IOC Enricher': '/assets/project-ioc.png',
   Perito: '/assets/project-perito.png',
@@ -147,10 +150,7 @@ function ProjectProof({ proof }) {
 }
 
 function ProjectVisual({ project }) {
-  const evidence = project.evidence?.items?.find((item) => /dashboard|pipeline/.test(item.id)) || project.evidence?.items?.[0];
-  const image = projectCaptures[project.title] || project.media || evidence?.src;
-  const alt = projectDiagramAlts[project.title] || evidence?.title || 'Captura da interface do projeto ' + project.title;
-  return <div className={'project-visual ' + (image ? '' : 'project-visual-type')}>{image ? <img src={image} alt={alt} loading="lazy" decoding="async" /> : <div className="project-file"><span>// ARQUIVO DE PROJETO</span><strong>{project.title}</strong><small>{project.logs?.[0]?.prefix} {project.logs?.[0]?.value}</small></div>}<span aria-hidden="true" /></div>;
+  return <div className="project-visual" style={{ '--brand': project.accent }}><img src={project.logo} alt="" width="104" height="104" /><span aria-hidden="true" /></div>;
 }
 
 const projectSummaries = {
@@ -168,6 +168,7 @@ const projectSummaries = {
 
 function ProjectDetails({ project, onClose }) {
   const closeRef = useRef(null);
+  const capture = projectCaptures[project.title] || project.media;
   useEffect(() => {
     const previousFocus = document.activeElement;
     const previousOverflow = document.body.style.overflow;
@@ -186,7 +187,7 @@ function ProjectDetails({ project, onClose }) {
     window.addEventListener('keydown', handler);
     return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', handler); previousFocus?.focus(); };
   }, [onClose]);
-  return <div className="detail-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><div className="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button ref={closeRef} className="detail-close" type="button" onClick={onClose} aria-label="Fechar detalhes"><X size={20} /></button><p className="section-label"><span>PROJETO</span><i />{project.featured ? 'DESTAQUE' : data.projectGroups.find((group) => group.id === project.group)?.shortTitle}</p><h3 id="detail-title">{project.title}</h3><p>{project.description}</p><ProjectProof proof={project.proof} />{project.evidence?.items?.length > 0 && <div className="detail-evidence"><h4>Evidências do projeto</h4>{project.evidence.items.map((item) => <figure key={item.id}><img src={item.src} alt={item.title} loading="lazy" /><figcaption><strong>{item.title}</strong><span>{item.description}</span></figcaption></figure>)}</div>}<div className="project-links">{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Demonstração <ArrowUpRight size={14} aria-hidden="true" /></a>}{project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer">Repositório <ArrowUpRight size={14} aria-hidden="true" /></a>}</div></div></div>;
+  return <div className="detail-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}><div className="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button ref={closeRef} className="detail-close" type="button" onClick={onClose} aria-label="Fechar detalhes"><X size={20} /></button><p className="section-label"><span>PROJETO</span><i />{project.featured ? 'DESTAQUE' : data.projectGroups.find((group) => group.id === project.group)?.shortTitle}</p><div className="detail-head" style={{ '--brand': project.accent }}><img src={project.logo} alt="" width="72" height="72" /><h3 id="detail-title">{displayTitle(project)}</h3></div><p>{project.description}</p><ProjectProof proof={project.proof} />{capture && <figure className="detail-capture"><img src={capture} alt={projectDiagramAlts[project.title] || project.mediaCaption || 'Captura da interface do projeto ' + project.title} loading="lazy" />{project.mediaCaption && <figcaption>{project.mediaCaption}</figcaption>}</figure>}{project.evidence?.items?.length > 0 && <div className="detail-evidence"><h4>Evidências do projeto</h4>{project.evidence.items.map((item) => <figure key={item.id}><img src={item.src} alt={item.title} loading="lazy" /><figcaption><strong>{item.title}</strong><span>{item.description}</span></figcaption></figure>)}</div>}<div className="project-links">{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Acessar site <ArrowUpRight size={14} aria-hidden="true" /></a>}{project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer">Repositório <ArrowUpRight size={14} aria-hidden="true" /></a>}</div></div></div>;
 }
 
 function Roadmap() {
@@ -204,10 +205,9 @@ function CaseStudy() {
 }
 
 const orderedProjects = data.projectGroups.flatMap((group) => projectsFor(group));
-const displayTitle = (project) => (project.title === 'Statecraft' ? 'Statecraft Cyber' : project.title);
 
 function ProjectLinks({ project, onDetails }) {
-  return <div className="project-links"><button type="button" onClick={() => onDetails(project)}>Ver detalhes <ArrowUpRight size={14} aria-hidden="true" /></button>{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Demonstração <ArrowUpRight size={14} aria-hidden="true" /></a>}{project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer">Código <ArrowUpRight size={14} aria-hidden="true" /></a>}</div>;
+  return <div className="project-links"><button type="button" onClick={() => onDetails(project)}>Ver detalhes <ArrowUpRight size={14} aria-hidden="true" /></button>{project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Acessar site <ArrowUpRight size={14} aria-hidden="true" /></a>}{project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer">Código <ArrowUpRight size={14} aria-hidden="true" /></a>}</div>;
 }
 
 function Projects() {
@@ -219,8 +219,8 @@ function Projects() {
       return <section className="project-group" id={group.id} aria-labelledby={group.id + '-title'} key={group.id}>
         <header className="project-group-heading"><p>{num(groupIndex + 1)} / {projects.length} {projects.length === 1 ? 'PROJETO' : 'PROJETOS'}</p><h3 id={group.id + '-title'}>{group.title}</h3><p>{group.context}</p></header>
         {group.compact
-          ? <ol className="project-compact">{projects.map((project) => <li key={project.title}><span className="project-compact-num">{num(orderedProjects.indexOf(project) + 1)}</span><div className="project-compact-main"><h4>{displayTitle(project)}</h4><p>{projectSummaries[project.title]}</p></div><ul className="project-tags">{project.tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul><ProjectLinks project={project} onDetails={setSelected} /></li>)}</ol>
-          : <div className="project-grid">{projects.map((project) => <article className="project-item" key={project.title}><ProjectVisual project={project} /><h4>{displayTitle(project)}</h4><p className="project-description">{projectSummaries[project.title]}</p><div className="project-meta"><span>{num(orderedProjects.indexOf(project) + 1)} / {project.liveUrl ? 'DEMONSTRAÇÃO' : 'REPOSITÓRIO'}</span><span>{project.version || '—'}</span></div><p className="project-stack-label">STACK PRINCIPAL</p><ul className="project-tags">{project.tags.slice(0, 4).map((tag) => <li key={tag}>{tag}</li>)}</ul><ProjectProof proof={project.proof} /><ProjectLinks project={project} onDetails={setSelected} /></article>)}</div>}
+          ? <ol className="project-compact">{projects.map((project) => <li key={project.title}><img className="project-compact-logo" src={project.logo} alt="" width="44" height="44" /><div className="project-compact-main"><h4>{displayTitle(project)}</h4><p>{projectSummaries[project.title]}</p></div><ul className="project-tags">{project.tags.slice(0, 3).map((tag) => <li key={tag}>{tag}</li>)}</ul><ProjectLinks project={project} onDetails={setSelected} /></li>)}</ol>
+          : <div className="project-grid">{projects.map((project) => <article className="project-item" key={project.title}><ProjectVisual project={project} /><h4>{displayTitle(project)}</h4><p className="project-description">{projectSummaries[project.title]}</p><div className="project-meta"><span>{num(orderedProjects.indexOf(project) + 1)} / {project.liveUrl ? 'NO AR' : 'REPOSITÓRIO'}</span><span>{project.version || '—'}</span></div><p className="project-stack-label">STACK PRINCIPAL</p><ul className="project-tags">{project.tags.slice(0, 4).map((tag) => <li key={tag}>{tag}</li>)}</ul><ProjectProof proof={project.proof} /><ProjectLinks project={project} onDetails={setSelected} /></article>)}</div>}
       </section>;
     })}<Roadmap /><CaseStudy /></div></section>{selected && createPortal(<ProjectDetails project={selected} onClose={() => setSelected(null)} />, document.body)}</>;
 }

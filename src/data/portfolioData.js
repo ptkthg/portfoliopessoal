@@ -155,11 +155,13 @@ export const portfolioData = {
   projects: [
     {
       title: 'Perito',
+      logo: '/assets/logos/perito.svg',
+      accent: '#ffb000',
       featured: true,
       group: 'projetos-destaques',
       version: 'v0.1.0',
       description:
-        'Num incidente real, as pistas ficam espalhadas em ferramentas diferentes, cada uma com seu formato e fuso, e a conclusão precisa resistir a auditoria. O Perito normaliza evidências de 7 fontes (Defender XDR, Sentinel, Entra ID, Splunk, Elastic e Wazuh) numa timeline única em UTC, com cadeia de custódia por SHA-256 e técnicas do MITRE ATT&CK sugeridas para o analista confirmar. Cada afirmação aponta para a linha exata do log original e é marcada como evidência, hipótese ou limitação. Tem CLI em Python só com biblioteca padrão, console React para o analista e skills para conduzir a investigação com Claude Code e Codex, que se revisam. A demonstração pública traz um caso fictício com tour guiado até o relatório executivo.',
+        'Num incidente real, as pistas ficam espalhadas em ferramentas diferentes, cada uma com seu formato e fuso, e a conclusão precisa resistir a auditoria. O Perito normaliza evidências de 7 fontes (Defender XDR, Sentinel, Entra ID, Splunk, Elastic e Wazuh) numa timeline única em UTC, com cadeia de custódia por SHA-256 e técnicas do MITRE ATT&CK sugeridas para o analista confirmar. Cada afirmação aponta para a linha exata do log original e é marcada como evidência, hipótese ou limitação. Tem CLI em Python só com biblioteca padrão, console React para o analista e skills para conduzir a investigação com Claude Code e Codex, que se revisam. O site público traz um caso fictício com tour guiado até o relatório executivo.',
       logs: [
         { prefix: '[TEST]', value: 'pytest 178 passed  vitest 79 passed' },
         { prefix: '[SRC] ', value: '7 fontes normalizadas  timeline UTC única' },
@@ -173,11 +175,13 @@ export const portfolioData = {
     },
     {
       title: 'Hookshade',
+      logo: '/assets/logos/hookshade.svg',
+      accent: '#9b8cff',
       featured: true,
       group: 'projetos-destaques',
       version: 'v0.1.0',
       description:
-        'Na triagem de phishing, o analista precisa saber por que um e-mail foi marcado, não só a nota. O Hookshade recebe um .eml ou texto bruto, extrai IOCs, lê SPF, DKIM e DMARC dos headers, detecta links com URL exibida diferente da real e soma um índice de risco em que cada ponto aponta para a evidência e para a regra que disparou. As regras são declarativas, editáveis e validadas contra ReDoS, e o pipeline não faz chamadas externas, não abre URLs nem executa anexos. A aplicação é full stack (FastAPI, Next.js e PostgreSQL) com sessão em cookie HttpOnly __Host-, CSRF assinado, RBAC, cifra e redação de dados pessoais e CSP com nonce. A demonstração pública entra sem senha num perfil somente leitura com e-mails fictícios.',
+        'Na triagem de phishing, o analista precisa saber por que um e-mail foi marcado, não só a nota. O Hookshade recebe um .eml ou texto bruto, extrai IOCs, lê SPF, DKIM e DMARC dos headers, detecta links com URL exibida diferente da real e soma um índice de risco em que cada ponto aponta para a evidência e para a regra que disparou. As regras são declarativas, editáveis e validadas contra ReDoS, e o pipeline não faz chamadas externas, não abre URLs nem executa anexos. A aplicação é full stack (FastAPI, Next.js e PostgreSQL) com sessão em cookie HttpOnly __Host-, CSRF assinado, RBAC, cifra e redação de dados pessoais e CSP com nonce. O site público entra sem senha num perfil somente leitura com e-mails fictícios.',
       logs: [
         { prefix: '[TEST]', value: 'pytest 252 passed  vitest 18 passed  e2e playwright' },
         { prefix: '[SCORE]', value: 'índice explicável  evidência + regra por ponto' },
@@ -191,6 +195,8 @@ export const portfolioData = {
     },
     {
       title: 'NetShield SOC',
+      logo: '/assets/logos/netshield-soc.svg',
+      accent: '#22c55e',
       group: 'projetos-outros',
       version: 'v1.0.0',
       description:
@@ -251,6 +257,8 @@ export const portfolioData = {
     },
     {
       title: 'KQL Detection as Code',
+      logo: '/assets/logos/kql-detection-as-code.svg',
+      accent: '#38bdf8',
       featured: true,
       group: 'projetos-destaques',
       version: 'v0.1.0',
@@ -269,10 +277,12 @@ export const portfolioData = {
     },
     {
       title: 'Deception Loop',
+      logo: '/assets/logos/deception-loop.svg',
+      accent: '#6ddcea',
       group: 'projetos-outros',
       version: 'v1.0.0',
       description:
-        'Arquivos-isca e hashes de inteligência viram regras YARA compiladas e scripts de firewall para revisão. A versão local observa alterações reais em arquivos. A demonstração web na Vercel processa eventos fictícios, verifica uma amostra positiva e uma negativa e permite baixar os artefatos. O motor e a API têm mais de 200 testes automatizados no CI.',
+        'Arquivos-isca e hashes de inteligência viram regras YARA compiladas e scripts de firewall para revisão. A versão local observa alterações reais em arquivos. A versão web na Vercel processa eventos fictícios, verifica uma amostra positiva e uma negativa e permite baixar os artefatos. O motor e a API têm mais de 200 testes automatizados no CI.',
       logs: [
         { prefix: '[BAIT]', value: 'monitor local e simulacao web isolada' },
         { prefix: '[FEED]', value: 'md5 / sha1 / sha256 intake' },
@@ -282,13 +292,15 @@ export const portfolioData = {
       tags: ['Python 3.12', 'YARA', 'Vercel', 'SOAR', 'Pytest', 'MITRE ATT&CK'],
       // URL absoluta: o GIF vive no repositorio do projeto, nao neste.
       media: 'https://raw.githubusercontent.com/ptkthg/deception-loop/main/media/demo_deception_loop.gif',
-      mediaCaption: 'Demonstração local: isca tocada, indicador identificado e defesas geradas',
+      mediaCaption: 'Execução local: isca tocada, indicador identificado e defesas geradas',
       liveUrl: 'https://deception-loop.vercel.app',
       githubUrl: 'https://github.com/ptkthg/deception-loop',
       proof: { ci: 'https://github.com/ptkthg/deception-loop/actions', tests: 'mais de 200 testes Python e HTTP' },
     },
     {
       title: 'Statecraft',
+      logo: '/assets/logos/statecraft.svg',
+      accent: '#ee1c25',
       group: 'projetos-outros',
       version: 'v1.0.0',
       description:
@@ -304,6 +316,8 @@ export const portfolioData = {
     },
     {
       title: 'IOC Enricher',
+      logo: '/assets/logos/ioc-enricher.svg',
+      accent: '#1a8cff',
       group: 'projetos-outros',
       version: 'v1.0.0',
       description:
@@ -318,6 +332,8 @@ export const portfolioData = {
     },
     {
       title: 'SecIdentity AI',
+      logo: '/assets/logos/secidentity-ai.svg',
+      accent: '#00ff88',
       group: 'projetos-outros',
       version: 'v1.1.0',
       description:
@@ -375,6 +391,8 @@ export const portfolioData = {
     },
     {
       title: 'Digital Divide Observatory',
+      logo: '/assets/logos/digital-divide-observatory.svg',
+      accent: '#5b8cff',
       group: 'projetos-outros',
       version: 'v0.1.0',
       description:
@@ -392,6 +410,8 @@ export const portfolioData = {
     },
     {
       title: 'Terraform GitHub Seguro',
+      logo: '/assets/logos/terraform-github-seguro.svg',
+      accent: '#ff7f6a',
       featured: true,
       group: 'projetos-destaques',
       version: 'v0.1.0',
