@@ -284,7 +284,7 @@ export const portfolioData = {
       description:
         'Arquivos-isca e hashes de inteligência viram regras YARA compiladas e scripts de firewall para revisão. A versão local observa alterações reais em arquivos. A versão web na Vercel processa eventos fictícios, verifica uma amostra positiva e uma negativa e permite baixar os artefatos. O motor e a API têm mais de 200 testes automatizados no CI.',
       logs: [
-        { prefix: '[BAIT]', value: 'monitor local e simulacao web isolada' },
+        { prefix: '[BAIT]', value: 'monitor local e simulação web isolada' },
         { prefix: '[FEED]', value: 'md5 / sha1 / sha256 intake' },
         { prefix: '[RULE]', value: 'YARA compilado com controles positivo e negativo' },
         { prefix: '[TEST]', value: 'mais de 200 testes Python e HTTP no CI' },
@@ -432,7 +432,7 @@ export const portfolioData = {
   roadmap: [
     { status: 'PRÓXIMO', title: 'Baseline de segurança AWS', detail: 'CloudTrail, alerta de uso da conta root e orçamento, tudo em Terraform.' },
     { status: 'PLANEJADO', title: 'CI no SecIdentity AI', detail: 'Testes automáticos no GitHub Actions para os cenários de identidade e acessos privilegiados.' },
-    { status: 'PLANEJADO', title: 'Projetos em inglês', detail: 'READMEs em inglês para vagas internacionais e remotas.' },
+    { status: 'PLANEJADO', title: 'Projetos em inglês', detail: 'READMEs em inglês, para o trabalho chegar a mais gente.' },
   ],
   caseStudy: {
     title: 'Estudo de Caso',
@@ -472,12 +472,13 @@ export const portfolioData = {
   ],
 };
 
+// Ordem das seções na página e no menu.
 export const navItems = [
   { label: 'Início', id: 'hero' },
-  { label: 'Sobre', id: 'sobre' },
-  { label: 'O que faço', id: 'areas' },
-  { label: 'Competências', id: 'skills' },
   { label: 'Projetos', id: 'projetos' },
+  { label: 'Estudo de caso', id: 'estudo-de-caso' },
   { label: 'Trajetória', id: 'trajetoria' },
+  { label: 'Atuação', id: 'atuacao' },
+  { label: 'Sobre', id: 'sobre' },
   { label: 'Contato', id: 'contato' },
 ];

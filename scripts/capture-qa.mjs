@@ -52,10 +52,6 @@ try {
     await command('Runtime.evaluate', { expression: "document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'})" });
     await new Promise((resolve) => setTimeout(resolve, 1200));
   }
-  if (mode === 'transition' || mode === 'transition-late') {
-    await command('Runtime.evaluate', { expression: "document.querySelector('.scene-nav button:last-child')?.click()" });
-    await new Promise((resolve) => setTimeout(resolve, mode === 'transition-late' ? 650 : 260));
-  }
   if (mode === 'dialog') {
     await command('Runtime.evaluate', { expression: "document.querySelector('.project-item .project-links button')?.click()" });
     await new Promise((resolve) => setTimeout(resolve, 300));
@@ -76,43 +72,25 @@ try {
   if (mode === 'responsive') {
     const audit = await command('Runtime.evaluate', { expression: `(async()=>{
       const pause=ms=>new Promise(r=>setTimeout(r,ms));
-      const vertical=matchMedia('(max-width: 1023px)').matches;
+      const mobile=matchMedia('(max-width: 1100px)').matches;
       const ids=[...document.querySelectorAll('main section[id]')].map(s=>s.id);
-      const first={width:innerWidth,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,vertical,trackDisplay:getComputedStyle(document.querySelector('.horizontal-track')).display,headerHeight:Math.round(document.querySelector('.site-header').getBoundingClientRect().height),sections:ids.length,projects:document.querySelectorAll('.project-item').length,counter:document.querySelector('.scene-nav span')?.textContent?.trim(),menuVisible:getComputedStyle(document.querySelector('.menu-toggle')).display!=='none'};
-      let navigation=[];
-      if(vertical){
-        for(const id of ids){document.getElementById(id).scrollIntoView({behavior:'instant'});await pause(160);navigation.push({id,active:document.querySelector('.portfolio-viewport').dataset.activeSection,overflow:document.documentElement.scrollWidth>innerWidth+1});}
+      const first={width:innerWidth,scrollWidth:document.documentElement.scrollWidth,mobile,headerHeight:Math.round(document.querySelector('.site-header').getBoundingClientRect().height),sections:ids.length,projects:document.querySelectorAll('.project-item').length,menuVisible:getComputedStyle(document.querySelector('.menu-toggle')).display!=='none'};
+      const navigation=[];
+      for(const id of ids){document.getElementById(id).scrollIntoView({behavior:'instant'});await pause(200);navigation.push({id,active:document.querySelector('.site-nav a[aria-current]')?.getAttribute('href'),overflow:document.documentElement.scrollWidth>innerWidth+1});}
+      if(mobile){
         document.querySelector('.menu-toggle').click();await pause(80);
         first.menuOpen=document.querySelector('.menu-toggle').getAttribute('aria-expanded')==='true';
         first.locked=getComputedStyle(document.body).overflow==='hidden';
         window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));await pause(80);
         first.escapeClosed=document.querySelector('.menu-toggle').getAttribute('aria-expanded')==='false';
         document.querySelector('.menu-toggle').click();await pause(80);
-        document.querySelector('.nav-links a[href="#projetos"]').click();await pause(500);
+        document.querySelector('.site-nav a[href="#projetos"]').click();await pause(500);
         first.linkClosed=document.querySelector('.menu-toggle').getAttribute('aria-expanded')==='false';
         first.projectHash=location.hash;
-      }else{
-        document.querySelector('.desktop-nav a[href="#projetos"]').click();await pause(740);
-        navigation.push({id:'projetos',active:document.querySelector('.portfolio-viewport').dataset.activeSection,hash:location.hash});
-        window.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight'}));await pause(740);
-        navigation.push({id:'trajetoria',active:document.querySelector('.portfolio-viewport').dataset.activeSection,hash:location.hash});
-        first.internalScroll=document.querySelector('.scene.is-active').scrollHeight>document.querySelector('.scene.is-active').clientHeight;
       }
       return JSON.stringify({first,navigation,finalWidth:document.documentElement.scrollWidth,finalViewport:innerWidth});
     })()`, awaitPromise: true, returnByValue: true });
     process.stdout.write('RESPONSIVE ' + audit.result.value + '\n');
-  }
-  if (mode === 'horizontal') {
-    const audit = await command('Runtime.evaluate', { expression: `(async()=>{const pause=()=>new Promise(r=>setTimeout(r,760));const current=()=>document.querySelector('.portfolio-viewport')?.dataset.activeSection;const start=current();document.querySelector('.scene-nav button:last-child')?.click();await pause();const afterNext=current();document.querySelector('.nav-links a[href="#projetos"]')?.click();await pause();const project=current();const scene=document.querySelector('.scene.is-active');const innerScroll=scene.scrollHeight>scene.clientHeight+10;scene.scrollTop=0;scene.dispatchEvent(new WheelEvent('wheel',{deltaY:120,bubbles:true,cancelable:true}));await new Promise(r=>setTimeout(r,80));const stayedForContent=current();scene.scrollTop=scene.scrollHeight;scene.dispatchEvent(new WheelEvent('wheel',{deltaY:120,bubbles:true,cancelable:true}));await pause();const afterBoundary=current();const hiddenInert=[...document.querySelectorAll('.scene:not(.is-active)')].every(s=>s.inert);return JSON.stringify({start,afterNext,project,innerScroll,stayedForContent,afterBoundary,hiddenInert,hash:location.hash})})()`, awaitPromise: true, returnByValue: true });
-    process.stdout.write('HORIZONTAL ' + audit.result.value + '\n');
-  }
-  if (mode === 'fragment-audit' || mode === 'reduced-motion') {
-    const audit = await command('Runtime.evaluate', { expression: `(async()=>{const pause=ms=>new Promise(r=>setTimeout(r,ms));const next=()=>document.querySelector('.scene-nav button:last-child')?.click();next();await pause(100);const first={active:document.querySelector('.portfolio-viewport')?.dataset.activeSection,layers:document.querySelectorAll('.fragment-layer').length,tiles:document.querySelectorAll('.fragment-tile').length};next();await pause(100);const rapid={active:document.querySelector('.portfolio-viewport')?.dataset.activeSection,layers:document.querySelectorAll('.fragment-layer').length,tiles:document.querySelectorAll('.fragment-tile').length};await pause(1050);const settled={active:document.querySelector('.portfolio-viewport')?.dataset.activeSection,layers:document.querySelectorAll('.fragment-layer').length,tiles:document.querySelectorAll('.fragment-tile').length};return JSON.stringify({reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,first,rapid,settled})})()`, awaitPromise: true, returnByValue: true });
-    process.stdout.write('FRAGMENTS ' + audit.result.value + '\n');
-  }
-  if (mode === 'measure') {
-    const audit = await command('Runtime.evaluate', { expression: "JSON.stringify([...document.querySelectorAll('.horizontal-track>.scene')].map(scene=>({id:scene.querySelector('section')?.id,viewport:scene.clientHeight,content:scene.scrollHeight,overflow:Math.max(0,scene.scrollHeight-scene.clientHeight),section:Math.round(scene.querySelector('section')?.getBoundingClientRect().height||0)})))", returnByValue: true });
-    process.stdout.write('MEASURE ' + audit.result.value + '\n');
   }
 } finally {
   socket?.close();
