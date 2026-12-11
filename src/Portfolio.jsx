@@ -160,6 +160,7 @@ const projectSummaries = {
   'Terraform GitHub Seguro': 'Cria repositórios do GitHub já protegidos, com cada decisão de segurança testada e documentada.',
   'Deception Loop': 'Converte IOCs e eventos de arquivos-isca em regras YARA e bloqueios de firewall.',
   'IOC Enricher': 'Enriquece indicadores com OSINT e IA para apoiar a triagem defensiva.',
+  'Digital Divide Observatory': 'Atlas de conectividade com dados do Banco Mundial, em português e inglês, verificado todo dia.',
   Statecraft: 'Reúne vulnerabilidades, briefings e busca de IOCs em uma plataforma de CTI.',
   'KQL Detection as Code': 'Detecções KQL versionadas como código e testadas num motor Kusto real a cada push.',
   'NetShield SOC': 'Laboratório de perímetro com NGFW, IDS e SIEM para validar detecção e tuning.',
