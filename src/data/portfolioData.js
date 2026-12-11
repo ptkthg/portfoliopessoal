@@ -150,7 +150,7 @@ export const portfolioData = {
   // Destaques reúne os projetos com `featured: true`; "Outros projetos" aparece como lista compacta.
   projectGroups: [
     { id: 'projetos-destaques', title: 'Destaques: security engineering', shortTitle: 'Destaques', context: 'Evidência rastreável, aplicação protegida, detecção testada e controles como código, todos com CI público.', featured: true },
-    { id: 'projetos-outros', title: 'Outros projetos', shortTitle: 'Outros projetos', context: 'Laboratórios e ferramentas anteriores, de SOC, threat intelligence, deception e identidade.', compact: true },
+    { id: 'projetos-outros', title: 'Outros projetos', shortTitle: 'Outros projetos', context: 'Laboratórios e ferramentas anteriores, de SOC, threat intelligence, deception, identidade e dados públicos.', compact: true },
   ],
   projects: [
     {
@@ -372,6 +372,23 @@ export const portfolioData = {
       },
       githubUrl: 'https://github.com/ptkthg/secidentity-ai',
       proof: { tests: 'demo.py --all: 3/3 cenários' },
+    },
+    {
+      title: 'Digital Divide Observatory',
+      group: 'projetos-outros',
+      version: 'v0.1.0',
+      description:
+        'Atlas público de conectividade com dados reais do Banco Mundial (WDI): mapa interativo, comparador de até 4 países e explorador com exportação CSV, em português e inglês. Cada valor mostra ano, unidade e fonte, e a falta de dado continua visível em vez de virar zero. Uma rotina diária consulta a API e só publica quando o dado muda, recusando downloads com queda de volume maior que 2%. O CI roda auditoria de dependências, tipos, testes de dados e 19 testes E2E com verificação WCAG 2.1 automática.',
+      logs: [
+        { prefix: '[DATA]', value: '217 países e territórios  8.150 observações  2015-2025' },
+        { prefix: '[SYNC]', value: 'rotina diária  só publica se o dado mudar  recusa queda > 2%' },
+        { prefix: '[A11Y]', value: 'axe WCAG 2.1 A/AA  12 páginas  0 violações' },
+        { prefix: '[TEST]', value: '19 testes E2E (Playwright)  CI com actions fixadas por SHA' },
+      ],
+      tags: ['Next.js 16', 'TypeScript', 'ECharts', 'Playwright', 'WCAG', 'Dados abertos'],
+      liveUrl: 'https://digital-divide-observatory.vercel.app',
+      githubUrl: 'https://github.com/ptkthg/digital-divide-observatory',
+      proof: { ci: 'https://github.com/ptkthg/digital-divide-observatory/actions', tests: '19 testes E2E e 4 de integridade dos dados' },
     },
     {
       title: 'Terraform GitHub Seguro',
