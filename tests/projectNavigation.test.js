@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { portfolioData } from '../src/data/portfolioData.js';
 import { projectsFor, resolveHash } from '../src/projectNavigation.js';
 
@@ -55,4 +56,20 @@ test('outros projetos reúne todos os que não são destaque', () => {
   const outros = portfolioData.projectGroups.find((group) => group.id === 'projetos-outros');
   assert.ok(outros?.compact);
   assert.deepEqual(projectsFor(outros).map((p) => p.title), portfolioData.projects.filter((p) => !p.featured).map((p) => p.title));
+});
+
+test('todo projeto tem logo em disco e cor de marca', () => {
+  for (const { title, logo, accent } of portfolioData.projects) {
+    assert.match(logo ?? '', /^\/assets\/logos\/[a-z-]+\.svg$/, title);
+    assert.ok(existsSync(new URL('../public' + logo, import.meta.url)), title);
+    assert.match(accent ?? '', /^#[0-9a-f]{6}$/, title);
+  }
+  const logos = portfolioData.projects.map(({ logo }) => logo);
+  assert.equal(new Set(logos).size, logos.length, 'logos repetidas');
+});
+
+test('textos visíveis dos projetos não usam o rótulo "demonstração"', () => {
+  for (const { title, description, mediaCaption = '' } of portfolioData.projects) {
+    assert.doesNotMatch(description + mediaCaption, /demonstra[çc][ãa]o/i, title);
+  }
 });

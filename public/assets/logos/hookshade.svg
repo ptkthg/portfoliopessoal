@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 4 36 36" role="img" aria-label="Hookshade">
+  <title>Hookshade</title>
+  <mask id="hook">
+    <path d="M0 0h44v44H0z" fill="#fff"/>
+    <path d="M29 13H21a8 8 0 0 0-8 8v6" fill="none" stroke="#000" stroke-width="5.2" stroke-linecap="round"/>
+    <circle cx="29" cy="13" r="3.1"/>
+  </mask>
+  <rect x="7" y="7" width="30" height="30" rx="10" fill="#9b8cff" mask="url(#hook)"/>
+</svg>
