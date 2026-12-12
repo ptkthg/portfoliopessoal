@@ -169,7 +169,7 @@ export const portfolioData = {
         { prefix: '[DEMO]', value: 'caso sintético  tour de 7 passos  relatório executivo' },
       ],
       tags: ['Python', 'React 19', 'TypeScript', 'DFIR', 'MITRE ATT&CK', 'Claude Code'],
-      liveUrl: 'https://perito-demo-lovat.vercel.app',
+      liveUrl: 'https://perito-demo.pages.dev',
       githubUrl: 'https://github.com/ptkthg/perito',
       proof: { ci: 'https://github.com/ptkthg/perito/actions', tests: '178 testes Python e 79 da interface' },
     },
