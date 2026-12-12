@@ -2,4 +2,4 @@
 Contact: mailto:ptkamp1@gmail.com
 Expires: 2027-11-24T00:00:00.000Z
 Preferred-Languages: pt, en
-Canonical: https://portfoliopessoal.ptkamp1.workers.dev/.well-known/security.txt
+Canonical: https://portfolioptk.pages.dev/.well-known/security.txt
