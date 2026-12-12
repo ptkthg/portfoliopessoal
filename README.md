@@ -1,6 +1,6 @@
 # Portfólio · Patrick Santos
 
-Site pessoal publicado em **[portfoliopessoal.ptkamp1.workers.dev](https://portfoliopessoal.ptkamp1.workers.dev)**: projetos de security engineering,
+Site pessoal publicado em **[portfolioptk.pages.dev](https://portfolioptk.pages.dev)**: projetos de security engineering,
 resposta a incidentes e identidade.
 
 ## Stack
@@ -20,7 +20,7 @@ resposta a incidentes e identidade.
 | CI com `permissions: contents: read`, actions fixadas por SHA e `npm audit` | `.github/workflows/ci.yml` |
 | Atualizações semanais de npm e GitHub Actions | `.github/dependabot.yml` |
 
-Para conferir os cabeçalhos em produção: [securityheaders.com](https://securityheaders.com/?q=portfoliopessoal.ptkamp1.workers.dev&followRedirects=on).
+Para conferir os cabeçalhos em produção: [securityheaders.com](https://securityheaders.com/?q=portfolioptk.pages.dev&followRedirects=on).
 
 Limitação conhecida: a CSP ainda permite `style-src 'unsafe-inline'` e carrega fontes do Google Fonts.
 
