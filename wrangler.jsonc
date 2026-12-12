@@ -1,9 +1,0 @@
-{
-  // Site estático no Cloudflare Workers: sem script, só os arquivos do build.
-  // Os cabeçalhos de segurança vêm de public/_headers (copiado para dist/).
-  "name": "portfoliopessoal",
-  "compatibility_date": "2026-12-12",
-  "assets": {
-    "directory": "./dist"
-  }
-}
